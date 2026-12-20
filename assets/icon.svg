@@ -1,4 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#16a34a"/>
-  <text x="32" y="32" dy="0.35em" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="32" font-weight="600" fill="#ffffff">L</text>
+  <rect width="64" height="64" rx="14" fill="#22304a"/>
+  <g fill="none" stroke-linecap="round" stroke-width="5">
+    <path stroke="#f4efe6" d="M22 12v40M42 12v40"/>
+    <path stroke="#6fd0c5" d="M22 21h20M22 43h20"/>
+    <path stroke="#f2a541" d="M22 32h20"/>
+  </g>
 </svg>
