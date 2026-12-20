@@ -364,7 +364,7 @@ function onHint(): void {
 /** Puts the current hint into words. Also used to bring the hint back after a reload. */
 function sayHint(hint: Hint | null): void {
   if (!hint) {
-    say('Every way forward would repeat a word. Undo a rung and try another way.', true);
+    say('No hint from here. Undo a rung and try another way.', true);
   } else if (game.hintStage === 1) {
     say(`Change the ${ORDINALS[hint.position]} letter of ${upper(currentWord(game))}.`);
   } else {

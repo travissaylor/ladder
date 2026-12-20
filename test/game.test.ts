@@ -169,6 +169,14 @@ test('hints never point back at a word already on the ladder', () => {
   assert.equal(submit(type(state, step.word), tinyLexicon).outcome.kind, 'accepted');
 });
 
+test('hints never suggest a blocked word, even when it is the only shortcut', () => {
+  // tack-tace-tare-tire is the only route. With "tace" blocked there is no hint to give.
+  const words = { dictionary: ['tack', 'tace', 'tare', 'tire'], common: ['tack', 'tire'] };
+  const state = newGame({ ...puzzle, start: 'tack', end: 'tire' });
+  assert.equal(bestNextStep(state, buildLexicon({ ...words, blocked: [] }))!.word, 'tace');
+  assert.equal(bestNextStep(state, buildLexicon({ ...words, blocked: ['tace'] })), null);
+});
+
 test('when every way forward is used up, the hint is empty and costs nothing', () => {
   // bold only connects to cold, which is already on the ladder.
   const state = playAll(newGame(puzzle), ['bold']);

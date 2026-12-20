@@ -104,19 +104,21 @@ export function undo(state: GameState): GameState {
 const COMMON_ROUTE_ALLOWANCE = 2;
 
 /**
- * The next step a hint suggests. It never reuses a word already on the ladder. It follows
- * the shortest route made of common words, so the player is shown words they know, unless
- * that route is much longer than the shortest route through the whole dictionary (or does
- * not exist), in which case it follows the shortest route.
- * Returns null when every way forward would repeat a word, so the player has to undo.
+ * The next step a hint suggests. It never reuses a word already on the ladder and never
+ * suggests a blocked word. It follows the shortest route made of common words, so the
+ * player is shown words they know, unless that route is much longer than the shortest
+ * route through the rest of the dictionary (or does not exist), in which case it follows
+ * the shortest route.
+ * Returns null when no such route leads on from here, so the player has to undo.
  */
 export function bestNextStep(state: GameState, lexicon: Lexicon): Hint | null {
-  const { graph, isCommon } = lexicon;
+  const { graph, isCommon, isBlocked } = lexicon;
   const from = graph.indexOf.get(currentWord(state));
   const to = graph.indexOf.get(state.end);
   if (from === undefined || to === undefined || from === to) return null;
 
-  const unused = new Uint8Array(graph.words.length).fill(1);
+  // Words a hint may route through: not blocked and not already on the ladder.
+  const unused = isBlocked.map((flag) => 1 - flag);
   for (const word of [state.start, ...state.rungs]) unused[graph.indexOf.get(word)!] = 0;
   const unusedCommon = unused.map((flag, id) => flag & isCommon[id]!);
   unused[from] = 1;

@@ -16,6 +16,8 @@ export interface Lexicon {
   readonly graph: WordGraph;
   /** Flag per node: common and not blocked, so usable in the guaranteed solution. */
   readonly isCommon: Uint8Array;
+  /** Flag per node: on the blocklist, so never suggested by a hint. */
+  readonly isBlocked: Uint8Array;
   /** Node ids that may be a start or an end word. */
   readonly endpoints: readonly number[];
 }
@@ -45,6 +47,7 @@ export function buildLexicon(data: WordData): Lexicon {
   const graph = buildGraph([...data.dictionary, ...data.common]);
   const blocked = new Set(data.blocked);
   const isCommon = new Uint8Array(graph.words.length);
+  const isBlocked = Uint8Array.from(graph.words, (word) => (blocked.has(word) ? 1 : 0));
   const endpoints: number[] = [];
   for (const word of new Set(data.common)) {
     if (blocked.has(word)) continue;
@@ -53,7 +56,7 @@ export function buildLexicon(data: WordData): Lexicon {
     if (!looksInflected(word)) endpoints.push(id);
   }
   endpoints.sort((a, b) => a - b);
-  return { graph, isCommon, endpoints };
+  return { graph, isCommon, isBlocked, endpoints };
 }
 
 export function isWord(lexicon: Lexicon, word: string): boolean {
