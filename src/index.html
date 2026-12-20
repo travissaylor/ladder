@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ladder: a daily word ladder</title>
+    <meta
+      name="description"
+      content="One small word-ladder puzzle a day. Change one letter at a time to turn the top word into the bottom word."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151b28" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon-180.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <style>
+      /*__STYLES__*/
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+            <path class="rail" d="M7 2.5v19M17 2.5v19" />
+            <path class="step" d="M7 7h10M7 17h10" />
+            <path class="step lit" d="M7 12h10" />
+          </svg>
+          <h1>Ladder</h1>
+        </div>
+        <p class="daymark" id="daymark"></p>
+        <div class="top-actions">
+          <button type="button" class="icon-btn" id="open-help" aria-label="How to play">
+            <span aria-hidden="true">?</span>
+          </button>
+          <button type="button" class="icon-btn" id="open-stats" aria-label="Statistics and earlier puzzles">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="stage">
+        <p class="earlier" id="earlier" hidden>Earlier puzzle. <a href="./">Back to today</a></p>
+
+        <div class="brief">
+          <h2 id="brief"></h2>
+          <p id="progress"></p>
+        </div>
+
+        <section class="ladder" aria-label="Your ladder">
+          <div class="frame" id="frame">
+            <div class="scroll" id="scroll">
+              <ol class="rungs" id="rungs"></ol>
+            </div>
+            <div class="goal" id="goal"></div>
+          </div>
+        </section>
+
+        <p class="message" id="message" role="status"></p>
+        <p class="sr-only" id="announce" aria-live="polite"></p>
+
+        <section class="controls" id="controls" aria-label="Controls">
+          <div class="actions">
+            <button type="button" class="btn" id="undo">Undo</button>
+            <button type="button" class="btn" id="hint">Hint</button>
+          </div>
+          <div class="keyboard" id="keyboard" role="group" aria-label="Letters"></div>
+        </section>
+
+        <section class="result" id="result" aria-labelledby="result-title" hidden>
+          <h2 id="result-title" tabindex="-1">Solved!</h2>
+          <p class="result-score" id="result-score"></p>
+          <p class="result-verdict" id="result-verdict"></p>
+          <dl class="tally" id="result-tally"></dl>
+          <button type="button" class="btn primary" id="share">Share result</button>
+          <textarea class="share-fallback" id="share-fallback" rows="4" readonly hidden aria-label="Your result"></textarea>
+          <p class="next" id="next"></p>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="sheet" id="help" aria-labelledby="help-title">
+      <h2 id="help-title">How to play</h2>
+      <p>Turn the top word into the bottom word.</p>
+      <ul>
+        <li>Change <strong>one letter</strong> on each rung.</li>
+        <li>Every rung must be a real word.</li>
+      </ul>
+      <div class="example" role="img" aria-label="Example: cold, cord, card, ward, warm. One letter changes each time.">
+        <div class="mini start"><span>C</span><span>O</span><span>L</span><span>D</span></div>
+        <div class="mini"><span>C</span><span>O</span><span class="new">R</span><span>D</span></div>
+        <div class="mini"><span>C</span><span class="new">A</span><span>R</span><span>D</span></div>
+        <div class="mini"><span class="new">W</span><span>A</span><span>R</span><span>D</span></div>
+        <div class="mini done"><span>W</span><span>A</span><span>R</span><span class="new">M</span></div>
+      </div>
+      <p>
+        <strong>Par</strong> is the fewest steps possible. Taking more is fine. Reaching the bottom word always counts
+        as solved.
+      </p>
+      <p>
+        Stuck? <strong>Hint</strong> shows which letter to change. Ask again and it shows the word. Hints are counted
+        in your result.
+      </p>
+      <p>A new ladder arrives every day at midnight.</p>
+      <form method="dialog">
+        <button class="btn primary" id="help-close">Play</button>
+      </form>
+    </dialog>
+
+    <dialog class="sheet" id="stats" aria-labelledby="stats-title">
+      <h2 id="stats-title">Statistics</h2>
+      <dl class="tally" id="stats-tally"></dl>
+      <h3>Steps over par</h3>
+      <div class="bars" id="stats-bars"></div>
+      <form class="archive" id="archive" hidden>
+        <h3><label for="archive-date">Play an earlier puzzle</label></h3>
+        <div class="archive-row">
+          <input type="date" id="archive-date" required />
+          <button class="btn" type="submit">Open</button>
+        </div>
+        <p class="archive-note">Earlier puzzles do not change your streak or statistics.</p>
+      </form>
+      <form method="dialog">
+        <button class="btn primary">Close</button>
+      </form>
+    </dialog>
+
+    <noscript><p class="noscript">Ladder needs JavaScript to run.</p></noscript>
+    <script>
+      /*__SCRIPT__*/
+    </script>
+  </body>
+</html>
