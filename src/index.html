@@ -20,25 +20,27 @@
   </head>
   <body>
     <div class="app">
-      <header class="top">
-        <div class="brand">
-          <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
-            <path class="rail" d="M7 2.5v19M17 2.5v19" />
-            <path class="step" d="M7 7h10M7 17h10" />
-            <path class="step lit" d="M7 12h10" />
-          </svg>
-          <h1>Ladder</h1>
-        </div>
-        <p class="daymark" id="daymark"></p>
-        <div class="top-actions">
-          <button type="button" class="icon-btn" id="open-help" aria-label="How to play">
-            <span aria-hidden="true">?</span>
-          </button>
-          <button type="button" class="icon-btn" id="open-stats" aria-label="Statistics and earlier puzzles">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11" /></svg>
-          </button>
-        </div>
-      </header>
+      <div class="top-band">
+        <header class="top">
+          <div class="brand">
+            <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+              <path class="rail" d="M7 2.5v19M17 2.5v19" />
+              <path class="step" d="M7 7h10M7 17h10" />
+              <path class="step lit" d="M7 12h10" />
+            </svg>
+            <h1>Ladder</h1>
+          </div>
+          <p class="daymark" id="daymark"></p>
+          <div class="top-actions">
+            <button type="button" class="icon-btn" id="open-help" aria-label="How to play">
+              <span aria-hidden="true">?</span>
+            </button>
+            <button type="button" class="icon-btn" id="open-stats" aria-label="Statistics and earlier puzzles">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11" /></svg>
+            </button>
+          </div>
+        </header>
+      </div>
 
       <main class="stage">
         <p class="earlier" id="earlier" hidden>Earlier puzzle. <a href="./">Back to today</a></p>

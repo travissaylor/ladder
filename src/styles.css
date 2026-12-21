@@ -118,8 +118,20 @@ a {
   height: 100dvh;
   max-width: 500px;
   margin: 0 auto;
-  padding: env(safe-area-inset-top) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom))
+  padding: 0 max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom))
     max(8px, env(safe-area-inset-left));
+}
+
+/*
+ * An iOS Home Screen app blurs the top of the page under the status bar. WebKit drops the blur only when an opaque
+ * sticky or fixed box at least 90% of the viewport wide sits on the top edge, so the header gets a full-width one.
+ */
+.top-band {
+  position: sticky;
+  top: 0;
+  margin: 0 calc(50% - 50vw);
+  padding: env(safe-area-inset-top) calc(50vw - 50%) 0;
+  background: var(--paper);
 }
 
 .top {
